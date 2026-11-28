@@ -182,7 +182,19 @@ The `:order_details` entry is there simply because we specified to also include 
 
 ### 1.d. Exporting Data
 
-(Coming soon)
+In order to export to an XLSX file, add the [xlsxtream](https://github.com/felixbuenemann/xlsxtream) gem in your Gemfile like this:
+
+```ruby
+gem 'xlsxtream'
+```
+
+And then pass an Xlsxtream::Workbook object as the first parameter when calling **df_export**, like this:
+
+```ruby
+Xlsxtream::Workbook.open('characters.xlsx') do |xlsx|
+  Character.df_export(xlsx)
+end
+```
 
 ### 1.e. Using rails g df_export
 

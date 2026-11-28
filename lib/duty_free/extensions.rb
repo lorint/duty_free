@@ -48,7 +48,12 @@ module DutyFree
           end
           (is_required ? '* ' : '') + col
         end
-        rows = [rows]
+        if Object.const_defined?('Xlsxtream') && Xlsxtream.const_defined?('Workbook') && is_with_data.is_a?(Xlsxtream::Workbook)
+          (worksheet = is_with_data.send(:build_worksheet, 'Sheet1')) << rows
+          rows = worksheet
+        else
+          rows = [rows]
+        end
 
         if is_with_data
           order_by = []
@@ -109,7 +114,12 @@ module DutyFree
             end
           end
         end
-        rows
+        if worksheet # XLSX?
+          worksheet.close
+          is_with_data # Return the original Xlsxtream::Workbook object, which already has the worksheet "Sheet1" inside
+        else
+          rows
+        end
       end
 
       def df_import(data, import_template = nil, insert_only = false)

@@ -390,6 +390,21 @@ class SetUpTestTables < (
       t.date :dateofbirth
       t.string :gender
     end
+
+    create_table :jobs do |t|
+      t.string :name
+    end
+
+    create_table :characters do |t|
+      t.string :name
+      t.string :public_id
+      t.references :job, null: false, foreign_key: true
+      t.references :manager
+      t.text :blurb
+      t.string :url
+    end
+    add_index :characters, :public_id, unique: true
+    add_foreign_key :characters, :characters, column: :manager_id, validate: false
   end
 
   def down

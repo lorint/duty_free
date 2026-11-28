@@ -56,10 +56,10 @@ seamlessly importing and exporting that data as one spreadsheet.
 Duty Free has a compatibility layer which is automatically applied when used along with older
 versions of Rails.  This is provided in order to more easily test the broad range of supported
 versions of ActiveRecord.  When running Rails older than v4.2 on Ruby v2.4 or newer then
-normally everything fails because Fixnum and Bignum were merged to become Integer with newer
-versions of Ruby.  This gem provides a patch for this scenario, as well as patches for places
-Ruby 2.7 would normally error out due to circular references in method definitions in TimeZone
-and HasManyAssociation.
+normally everything would fail because Fixnum and Bignum were merged to become Integer with
+newer versions of Ruby.  This gem provides a patch for this scenario, as well as patches for
+places Ruby 2.7 would normally error out due to circular references in method definitions in
+TimeZone and HasManyAssociation.
 
 When using the DutyFree gem with Rails 3.x, more patches are applied to those antique versions
 of ActiveRecord in order to add #find_by, #find_or_create_by, and an updated version of #pluck.
@@ -75,8 +75,14 @@ transition.
 
     `gem 'duty_free'`
 
-1. To test things, from within `rails c`, you can see that it's working by exporting some data from
-   one of your models.  In this case let's have our `Product` data go out to an array.  `Product` does not yet specify anything about DutyFree, and seeing this, the `#df_export` routine automatically generates its own temporary template behind-the-scenes in order to define columns.  The parameter `true` being fed in says to not just show a header with column names, but also export all data as well.  To retrieve the data, the generated template is adapted to leverage ActiveRecord's `#left_joins` call to create an appropriate SQL query and retrieve all the Product data:
+1. To test things, from within `rails c`, you can see that it's working by exporting some data
+   from one of your models.  In this case let's have our `Product` data go out to an array.
+   `Product` does not yet specify anything about DutyFree, and seeing this, the `#df_export`
+   routine automatically generates its own temporary template behind-the-scenes in order to
+   define columns.  The parameter `true` being fed in says to not just show a header with
+   column names, but also export all data as well.  To retrieve the data, the generated
+   template is adapted to leverage ActiveRecord's `#left_joins` call to create an appropriate
+   SQL query and retrieve all the Product data:
 
     ```ruby
     northwind$ bin/rails c
@@ -232,7 +238,7 @@ See our [contribution guidelines][5]
 
 ## Intellectual Property
 
-Copyright (c) 2024 Lorin Thwaits (lorint@gmail.com)
+Copyright (c) 2026 Lorin Thwaits (lorint@gmail.com)
 Released under the MIT licence.
 
 [1]: https://github.com/lorint/duty_free/tree/1-stable

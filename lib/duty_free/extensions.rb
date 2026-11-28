@@ -417,7 +417,7 @@ module DutyFree
       end # _find_existing
     end # module ClassMethods
 
-    # With an array of incoming data, the first row having column names, perform the import
+    # With an array of incoming data (with the first row having column names), perform the import
     def self.import(obj_klass, data, import_template = nil, insert_only)
       instance_variable_set(:@defined_uniques, nil)
       instance_variable_set(:@valid_uniques, nil)
